@@ -1,4 +1,7 @@
 #include <tinyGeo/Geometry.hpp>
+#include <iostream>
+#include <tinyGeo/HalfEdge.hpp>
+
 namespace tinyGeo {
     // Area of a triangle from its 3 edge lengths Kahan (stable) Heron) https://en.wikipedia.org/wiki/Heron%27s_formula
     float triangleArea(float l0, float l1, float l2) {
@@ -62,5 +65,18 @@ namespace tinyGeo {
             sumOfAreas += faceArea(mesh, he);
         }
         return sumOfAreas / 3.;
+    }
+
+    std::vector<bool> calculateBoundaries(HalfEdgeMesh& mesh) {
+        int numVertices = mesh.positions.size();
+        std::vector<bool> result(numVertices, false); 
+        result.reserve(numVertices);
+        for (int i = 0; i < mesh.halfEdges.size(); i++) {
+            if (!isInterior(mesh, i)) {
+                result[mesh.halfEdges[i].origin] = true; 
+                std::cout << i << "is a boundary\n";
+            }
+        }
+        return result;
     }
 }

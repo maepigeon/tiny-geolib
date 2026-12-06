@@ -4,12 +4,13 @@
 #include <tinyGeo/Geometry.hpp>
 #include <tinyGeo/HalfEdge.hpp>
 
+#include <iostream>
 
 namespace tinyGeo {
     // Builds a positive-definite laplacian from the input set
     // The outer pair holds diagonal value, and the a vector of the following:
     // Result is Per-vertex [ordered by vertex index] list of adjacent std::pair<vertex, weight>
-    std::vector<std::vector<std::pair<int, float>>> cotanLaplacian(HalfEdgeMesh mesh) {
+    std::vector<std::vector<std::pair<int, float>>> cotanLaplacian(HalfEdgeMesh& mesh) {
         buildVertexToHEvector(mesh);
         int numVertices = mesh.positions.size();
         std::vector< std::vector<std::pair<int, float>>> result;
@@ -34,7 +35,7 @@ namespace tinyGeo {
     }
 
     // Builds vector of barycentric dual area of each vertex
-    std::vector<float> vertexMasses(HalfEdgeMesh mesh) {
+    std::vector<float> vertexMasses(HalfEdgeMesh& mesh) {
         int numVertices = mesh.positions.size();
         std::vector<float> result(numVertices); 
         result.reserve(numVertices);

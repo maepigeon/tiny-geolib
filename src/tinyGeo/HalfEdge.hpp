@@ -8,7 +8,7 @@
 namespace tinyGeo {
     struct HalfEdge {
         int origin; // vertex that this half-edge starts at
-        int twin; // the opposite direction half-edge
+        int twin = -1; // the opposite direction half-edge, -1 if not assigned
         int next;
         int face; // triangle that this half-edge is in
         float length;
