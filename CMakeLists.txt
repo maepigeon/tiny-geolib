@@ -22,6 +22,7 @@ add_library(tiny-geolib STATIC
     src/tinyGeo/Geometry.cpp
     src/tinyGeo/DiffGeo.cpp
     src/tinyGeo/IntrinsicDelaunay.cpp
+    src/tinyGeo/MakeShapes.cpp
 )
 target_compile_features(tiny-geolib PUBLIC cxx_std_23)
 target_link_libraries(tiny-geolib PUBLIC glm::glm)
